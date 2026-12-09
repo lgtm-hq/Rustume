@@ -246,7 +246,7 @@ impl Parser for JsonResumeParser {
                 resume.sections.profiles = Section::new("profiles", "Profiles");
                 for p in profiles {
                     let network = p.network.clone().unwrap_or_default();
-                    let mut profile = Profile::new(network.clone(), p.username.unwrap_or_default());
+                    let mut profile = Profile::new(network, p.username.unwrap_or_default());
                     if let Some(url) = p.url {
                         profile = profile.with_url(url);
                     }
