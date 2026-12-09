@@ -32,6 +32,10 @@ and restored once. The service now mounts the `rustume_pgdata` volume at `/var/l
 (the official image keeps each major in its own `<major>/docker` subdirectory), so later major
 upgrades can use `pg_upgrade` without moving the volume.
 
+> **Warning:** skipping these steps does not fail loudly. PostgreSQL 19 looks for its cluster in a
+> new subdirectory, finds none, and initializes an **empty** database. The old data stays on disk
+> but the application no longer sees it. Always dump before you upgrade and restore after.
+
 1. With the old stack still running, dump the database and keep the file off the volume:
 
    ```bash
