@@ -39,7 +39,15 @@ upgrades can use `pg_upgrade` without moving the volume.
 2. Stop the stack and remove the old data volume. The previous compose file mounted the volume at
    `/var/lib/postgresql/data`, which the PostgreSQL 18 image does not use as its data directory, so
    the live data may sit in an anonymous volume rather than `rustume_pgdata`. Check the dump is
-   complete before deleting anything:
+   complete before deleting anything. The file must be non-empty, and `pg_restore --list` must
+   print its table of contents without errors:
+
+   ```bash
+   test -s rustume-pg18.dump
+   docker compose --profile cloud exec -T postgres pg_restore --list < rustume-pg18.dump | head
+   ```
+
+   Only then remove the old volume:
 
    ```bash
    docker compose --profile cloud down -v

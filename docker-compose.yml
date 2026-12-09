@@ -54,6 +54,10 @@ services:
     ports:
       - "5432:5432"
     volumes:
+      # PostgreSQL 19 keeps its cluster under /var/lib/postgresql/<major>/. Upgrading
+      # from 18 starts an EMPTY database here: dump and restore first, following
+      # "Upgrading the compose PostgreSQL service to a new major version" in
+      # apps/site/src/content/docs/operations/backups.md.
       - rustume_pgdata:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
