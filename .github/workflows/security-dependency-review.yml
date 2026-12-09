@@ -27,15 +27,15 @@ concurrency:
 jobs:
   security-audit:
     # yamllint disable-line rule:line-length
-    uses: lgtm-hq/lgtm-ci/.github/workflows/reusable-security-audit.yml@b830ca6972f0c9cbaeb1363283de594f68d66acf # v0.87.0
+    uses: lgtm-hq/lgtm-ci/.github/workflows/reusable-security-audit.yml@f036fe81da14f3171288374521514051fe78ea67 # v0.119.1
     permissions:
       contents: read
       packages: read # pull the pinned lintro audit image from GHCR
     with:
-      tooling-ref: "b830ca6972f0c9cbaeb1363283de594f68d66acf" # v0.87.0
+      tooling-ref: "f036fe81da14f3171288374521514051fe78ea67" # v0.119.1
       job-name: "Scan dependencies"
       # yamllint disable-line rule:line-length
-      lintro-image: ghcr.io/lgtm-hq/py-lintro:0.180.18@sha256:7ecd9352b512241cb5e82986e976df72bf905d9c7e2ef27c3376c6735ddbefc8
+      lintro-image: ghcr.io/lgtm-hq/py-lintro:0.184.0@sha256:e9f45d4bdd9826f52d80a74558fca1ccf8cc8afbce39db6e6f9a14a8ef6d2535
       upload-comment-artifact: ${{ github.event_name == 'pull_request' }}
       egress-policy: block
       egress-preset: quality
@@ -53,7 +53,7 @@ jobs:
         # Direct step-security invocation: lgtm-ci removed its harden-runner
         # composite in v0.50.0 (the action pre hook must install the agent,
         # so allowed-endpoints must be a literal — github-tooling preset).
-        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: block
           allowed-endpoints: >
@@ -70,7 +70,7 @@ jobs:
         with:
           repository: lgtm-hq/lgtm-ci
           path: .lgtm-ci-tooling
-          ref: "b830ca6972f0c9cbaeb1363283de594f68d66acf" # v0.87.0
+          ref: "f036fe81da14f3171288374521514051fe78ea67" # v0.119.1
           sparse-checkout: |
             scripts/ci/
           sparse-checkout-cone-mode: true
@@ -88,11 +88,11 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository
     needs: security-audit
     # yamllint disable-line rule:line-length
-    uses: lgtm-hq/lgtm-ci/.github/workflows/reusable-publish-security-audit-comment.yml@b830ca6972f0c9cbaeb1363283de594f68d66acf # v0.87.0
+    uses: lgtm-hq/lgtm-ci/.github/workflows/reusable-publish-security-audit-comment.yml@f036fe81da14f3171288374521514051fe78ea67 # v0.119.1
     permissions:
       contents: read
       pull-requests: write # publish the audit summary on this PR
     with:
-      tooling-ref: "b830ca6972f0c9cbaeb1363283de594f68d66acf" # v0.87.0
+      tooling-ref: "f036fe81da14f3171288374521514051fe78ea67" # v0.119.1
       job-name: "💬 Post PR Comment"
       egress-policy: block

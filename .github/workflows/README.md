@@ -3,7 +3,7 @@
 This repository uses GitHub Actions for quality gates, coverage, release automation,
 and publishing. Most workflows are thin callers to
 [lgtm-ci](https://github.com/lgtm-hq/lgtm-ci) reusable workflows pinned at
-`b830ca6972f0c9cbaeb1363283de594f68d66acf` (**v0.87.0** release commit; not the annotated
+`f036fe81da14f3171288374521514051fe78ea67` (**v0.119.1** release commit; not the annotated
 tag object SHA). All workflow SHA pins include
 trailing `# vX.Y.Z` comments so Renovate can track digest updates. Policy is enforced by
 [lgtm-ci validate-action-pinning](https://github.com/lgtm-hq/lgtm-ci/pull/221) (via
@@ -124,9 +124,9 @@ scripts/ci/testing/web/e2e.sh` supplies the Rust/wasm-pack stage the reusable
 Use the **release commit SHA**, not the annotated tag object SHA:
 
 ```yaml
-uses: lgtm-hq/lgtm-ci/.github/workflows/reusable-docker.yml@b830ca6972f0c9cbaeb1363283de594f68d66acf # v0.87.0
+uses: lgtm-hq/lgtm-ci/.github/workflows/reusable-docker.yml@f036fe81da14f3171288374521514051fe78ea67 # v0.119.1
 with:
-  tooling-ref: "b830ca6972f0c9cbaeb1363283de594f68d66acf" # v0.87.0 release commit
+  tooling-ref: "f036fe81da14f3171288374521514051fe78ea67" # v0.119.1 release commit
 ```
 
 Sparse `lgtm-hq` tooling checkouts may use `actions/checkout` when `ref:` is quoted and
@@ -140,7 +140,7 @@ outside the Blacksmith pool; this change only makes the workflows switch-ready.
 Keep the release binary platform matrix and Docker's native ARM `runner-map` with
 comments explaining the exceptions. Action-only wrappers (`reusable-codeql`,
 `reusable-scorecards`) keep the fixed runners documented in the
-[lgtm-ci workflow-contract](https://github.com/lgtm-hq/lgtm-ci/blob/v0.87.0/docs/workflow-contract.md#runner-pinning-exceptions).
+[lgtm-ci workflow-contract](https://github.com/lgtm-hq/lgtm-ci/blob/v0.119.1/docs/workflow-contract.md#runner-pinning-exceptions).
 
 ## Version pin inventory
 

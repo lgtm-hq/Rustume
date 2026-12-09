@@ -39,14 +39,14 @@ concurrency:
 jobs:
   codeql:
     # yamllint disable-line rule:line-length
-    uses: lgtm-hq/lgtm-ci/.github/workflows/reusable-codeql.yml@b830ca6972f0c9cbaeb1363283de594f68d66acf # v0.87.0
+    uses: lgtm-hq/lgtm-ci/.github/workflows/reusable-codeql.yml@f036fe81da14f3171288374521514051fe78ea67 # v0.119.1
     with:
-      tooling-ref: "b830ca6972f0c9cbaeb1363283de594f68d66acf" # v0.87.0
+      tooling-ref: "f036fe81da14f3171288374521514051fe78ea67" # v0.119.1
       job-name: "🔬 CodeQL Analysis"
       languages: actions,rust
       language-build-modes: '{"rust":"none","actions":"none"}'
       egress-policy: block
-      egress-preset: quality
+      egress-preset: github-tooling
       # Harden-runner pre reads workflow inputs only (not resolved presets).
       # Full list = reusable default + release-assets (CodeQL bundle download
       # from github/codeql-action releases redirects there).
