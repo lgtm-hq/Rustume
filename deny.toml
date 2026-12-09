@@ -26,6 +26,7 @@ ignore = [
   { id = "RUSTSEC-2026-0192", reason = "ttf-parser 0.25.1 unmaintained (latest) across the typst/resvg text stack; no fixed version. Mirror of .osv-scanner.toml (expires 2027-06-30)." },
   { id = "RUSTSEC-2026-0206", reason = "rustybuzz 0.20.1 unmaintained (latest) across the typst/resvg text stack; no fixed version. Mirror of .osv-scanner.toml (expires 2027-06-30)." },
   { id = "RUSTSEC-2024-0449", reason = "unsafe-libyaml unmaintained via serde_yaml 0.9.34+deprecated from typst-library 0.15.1 and hayagriva 0.10.1; no fixed version. Mirror of .osv-scanner.toml (expires 2026-12-31)." },
+  { id = "RUSTSEC-2026-0543", reason = "chrono unmaintained, direct dependency of the render, server and utils crates and transitive via sqlx; 0.4.45 is the latest release and the advisory lists no fixed version. Mirror of .osv-scanner.toml (expires 2027-03-31)." },
 ]
 
 [licenses]
