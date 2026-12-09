@@ -14,9 +14,12 @@ protection and recovery.
 For the local compose PostgreSQL service, a basic logical export is:
 
 ```bash
-docker compose --profile cloud exec postgres \
-  pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB" > backup.sql
+docker compose --profile cloud exec -T postgres \
+  sh -c 'pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB"' > backup.sql
 ```
+
+The single quotes make the container's shell expand `POSTGRES_USER` and `POSTGRES_DB` from the
+service environment (set from `.env`); the host shell usually doesn't have them.
 
 Store backups off-site, encrypt them appropriately, protect any encryption keys, and test
 restoration. Resume content can include sensitive personal data.
@@ -33,7 +36,7 @@ upgrades can use `pg_upgrade` without moving the volume.
 
    ```bash
    docker compose --profile cloud exec -T postgres \
-     pg_dump -U "$POSTGRES_USER" -Fc "$POSTGRES_DB" > rustume-pg18.dump
+     sh -c 'pg_dump -U "$POSTGRES_USER" -Fc "$POSTGRES_DB"' > rustume-pg18.dump
    ```
 
 2. Stop the stack and remove the old data volume. The previous compose file mounted the volume at
@@ -53,12 +56,12 @@ upgrades can use `pg_upgrade` without moving the volume.
    docker compose --profile cloud down -v
    ```
 
-3. Pull the new images, start only PostgreSQL, and restore:
+3. Pull the new images, start only PostgreSQL, wait for its healthcheck, and restore:
 
    ```bash
-   docker compose --profile cloud up -d postgres
+   docker compose --profile cloud up -d --wait postgres
    docker compose --profile cloud exec -T postgres \
-     pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --no-owner < rustume-pg18.dump
+     sh -c 'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --no-owner' < rustume-pg18.dump
    docker compose --profile cloud up -d
    ```
 
