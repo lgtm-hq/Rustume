@@ -77,17 +77,12 @@ id = "RUSTSEC-2024-0449"
 ignoreUntil = 2026-12-31
 reason = "unsafe-libyaml unmaintained — serde_yaml 0.9.34+deprecated -> unsafe-libyaml 0.2.11, reached both directly from typst-library 0.15.1 and via typst-library -> hayagriva 0.10.1 (latest, 2026-06-14). Informational only; OSV lists no fixed version. Clears only when both typst-library and hayagriva move off serde_yaml; re-check with the next typst release and the hayagriva release that clears RUSTSEC-2024-0436."
 
-# --- Blocked transitive dependencies (re-checked 2026-10-29) ---
-
-[[IgnoredVulns]]
-id = "GHSA-gcqx-w48m-w2h4"
-ignoreUntil = 2027-01-27
-reason = """deepmerge@4.3.1 via @rollup/plugin-node-resolve@16.0.3 <- workbox-build <- vite-plugin-pwa (apps/web build tooling). No patched deepmerge release exists as of 2026-10-29 (npm latest 4.3.1, advisory has no fixed version). The plugin merges repository-authored Rollup resolver options during the build; no resume content or runtime request reaches this merge. Exploitation requires attacker-controlled objects passed to mergeObject(); changes to build options already require executable build configuration access. Accept the build-time risk until a patch is available; review by expiry. Tracking: https://github.com/advisories/GHSA-gcqx-w48m-w2h4."""
-
+# Removed stale GHSA-gcqx-w48m-w2h4 (deepmerge via vite-plugin-pwa): no longer returned by OSV.
 # Removed stale GHSA-ch52-4w7c-c8xp: no longer returned by OSV.
 # Removed GHSA-qwgh-2vcv-g2f7 (2026-11-06, #1113): OSV revised the affected range to
 # block-buffer >=0.11.0, <0.12.1; Cargo.lock carries only 0.10.4 and 0.12.1.
 # Removed GHSA-rj75-hqrm-r3gf: postcss-selector-parser override installs patched 6.1.5.
+# Removed RUSTSEC-2026-0459: sqlx 0.9.1 resolves libsqlite3-sys 0.40.0 (>= 0.39.0, patched).
 
 # --- npm / GitHub Actions: license metadata missing from bun.lock / SHA pins ---
 # All five claims re-verified 2026-07-25 against the npm registry and the
@@ -123,7 +118,15 @@ ecosystem = "GitHub Actions"
 license.override = ["MIT"]
 reason = "MIT licensed composite action from lgtm-ci (lgtm-hq/lgtm-ci is MIT). Audit 2026-07-25: no workflow under .github/workflows currently references this action — only secure-checkout, setup-rust and create-github-release — so the override is presently inert. Retained as coverage for when Node CI uses the composite again; drop it if that has not happened by the next audit."
 
+# --- Direct dependency: chrono (unmaintained, no fix possible) ---
+
+# RUSTSEC-2026-0543 flags every chrono release as unmaintained; the advisory
+# lists no fixed version (introduced 0.0.0-0). 0.4.45 is the latest release
+# (verified 2026-12-09 against crates.io). chrono is a direct dependency of the
+# render, server and utils crates and a transitive dependency of sqlx-core and
+# sqlx-postgres, so only a migration to jiff or time clears it.
+
 [[IgnoredVulns]]
-id = "RUSTSEC-2026-0459"
-ignoreUntil = 2026-12-09
-reason = "libsqlite3-sys 0.37.0 is in the affected range for CVE-2026-119375 / GHSA-72w2-rjgg-q729: affected versions bundle SQLite < 3.54.0 when the bundled feature is on, and a crafted database plus a sibling -wal file with a mismatched page size can then make queries return uninitialized page-cache memory. Fixed in libsqlite3-sys 0.39.0, but sqlx-sqlite 0.9.0 (latest) requires >=0.30.1, <0.38.0, so no resolvable upgrade exists until sqlx releases against 0.39. Reachability: Rustume uses sqlx with only the postgres driver (no sqlite feature), so libsqlite3-sys is resolved into the lockfile but is not compiled into any target and no SQLite file is ever opened; the local crafted-file vector is not exposed. This holds only while sqlx stays postgres-only; enabling its sqlite feature would compile libsqlite3-sys and require a fresh assessment. Verified 2026-11-09 (#1121). Re-check sqlx releases before expiry and drop this entry when sqlx-sqlite admits libsqlite3-sys >= 0.39. Not mirrored in deny.toml: the rustsec advisory DB cargo-deny reads does not carry RUSTSEC-2026-0459 yet, and cargo-deny fails on an ignore it never encounters; add the mirror if cargo-deny starts reporting it."
+id = "RUSTSEC-2026-0543"
+ignoreUntil = 2027-03-31
+reason = "chrono unmaintained — direct dependency of the render, server and utils crates and transitive via sqlx-core and sqlx-postgres; 0.4.45 is the latest release (2026-12-09) and OSV lists no fixed version. Informational only: no vulnerability, so no runtime exposure. Clears only when the workspace migrates to jiff or time and sqlx drops chrono. Re-check chrono releases and the migration before expiry."
