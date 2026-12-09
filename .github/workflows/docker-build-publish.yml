@@ -103,6 +103,8 @@ jobs:
     uses: lgtm-hq/lgtm-ci/.github/workflows/reusable-docker.yml@f036fe81da14f3171288374521514051fe78ea67 # v0.119.1
     permissions:
       contents: read
+      # read: required by the lgtm-ci v0.119 reusable's jobs
+      actions: read
       packages: write
       id-token: write
       attestations: write

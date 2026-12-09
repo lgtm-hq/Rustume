@@ -62,4 +62,6 @@ jobs:
         release-assets.githubusercontent.com:443
     permissions:
       contents: read
+      # read: required by the lgtm-ci v0.119 reusable's jobs
+      actions: read
       security-events: write
