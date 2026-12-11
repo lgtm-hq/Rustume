@@ -54,7 +54,6 @@ jobs:
       run-id: ${{ format('{0}', github.event.workflow_run.id) }}
       run-attempt: ${{ format('{0}', github.event.workflow_run.run_attempt) }}
       egress-policy: block
-      egress-preset: github-results
       # Trivy GCR-mirror 404s are infra, not CVEs (#851). The durable pin is
       # the local scan job; this signature recovers leftover reusable scans
       # (PR validate still uses lgtm-ci Trivy).

@@ -25,7 +25,6 @@ jobs:
       version-source: cargo
       create-release: false
       egress-policy: block
-      egress-preset: github-tooling
     secrets:
       RELEASE_APP_ID: ${{ secrets.RELEASE_APP_ID }}
       RELEASE_APP_PRIVATE_KEY: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}

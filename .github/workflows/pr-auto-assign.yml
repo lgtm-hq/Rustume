@@ -19,7 +19,6 @@ jobs:
       codeowners-path: .github/CODEOWNERS
       tooling-ref: "3323bedd7965d9e7bf5f3867d6a5ceca45534129" # v0.120.0
       egress-policy: block
-      egress-preset: github-tooling
     permissions:
       contents: read
       pull-requests: write
