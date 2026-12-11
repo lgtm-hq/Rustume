@@ -121,12 +121,12 @@ reason = "MIT licensed composite action from lgtm-ci (lgtm-hq/lgtm-ci is MIT). A
 # --- Direct dependency: chrono (unmaintained, no fix possible) ---
 
 # RUSTSEC-2026-0543 flags every chrono release as unmaintained; the advisory
-# lists no fixed version (introduced 0.0.0-0). 0.4.45 is the latest release
-# (verified 2026-12-09 against crates.io). chrono is a direct dependency of the
+# lists no fixed version (introduced 0.0.0-0). 0.4.46 is the latest release
+# (verified 2026-12-11 against crates.io). chrono is a direct dependency of the
 # render, server and utils crates and a transitive dependency of sqlx-core and
 # sqlx-postgres, so only a migration to jiff or time clears it.
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0543"
 ignoreUntil = 2027-03-31
-reason = "chrono unmaintained — direct dependency of the render, server and utils crates and transitive via sqlx-core and sqlx-postgres; 0.4.45 is the latest release (2026-12-09) and OSV lists no fixed version. Informational only: no vulnerability, so no runtime exposure. Clears only when the workspace migrates to jiff or time and sqlx drops chrono. Re-check chrono releases and the migration before expiry."
+reason = "chrono unmaintained — direct dependency of the render, server and utils crates and transitive via sqlx-core and sqlx-postgres; 0.4.46 is the latest release (2026-12-10) and OSV lists no fixed version. Informational only: no vulnerability, so no runtime exposure. Clears only when the workspace migrates to jiff or time and sqlx drops chrono. Re-check chrono releases and the migration before expiry."

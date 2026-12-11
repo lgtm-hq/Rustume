@@ -35,7 +35,7 @@ jobs:
       actions: write
     # Pin commit SHA (not annotated tag object SHA) for reusable workflow resolution.
     # yamllint disable-line rule:line-length
-    uses: lgtm-hq/lgtm-ci/.github/workflows/reusable-deploy-site-with-reports.yml@800c22f2e8d8f992a0084c64db651975242425b9 # v0.119.2
+    uses: lgtm-hq/lgtm-ci/.github/workflows/reusable-deploy-site-with-reports.yml@3323bedd7965d9e7bf5f3867d6a5ceca45534129 # v0.120.0
     with:
       egress-policy: block
       # Explicit space-separated (folded scalar) allowlists: the reusable
@@ -74,7 +74,7 @@ jobs:
       bundle-manifest: .github/pages-bundle-manifest.json
       commit-sha: ${{ github.event.workflow_run.head_sha || github.sha }}
       fallback-ref: main
-      tooling-ref: "800c22f2e8d8f992a0084c64db651975242425b9" # v0.119.2
+      tooling-ref: "3323bedd7965d9e7bf5f3867d6a5ceca45534129" # v0.120.0
       build-job-name: Build site and bundle reports
       deploy-job-name: Deploy to GitHub Pages
       timeout-minutes: 20

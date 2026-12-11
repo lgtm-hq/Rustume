@@ -36,7 +36,7 @@
     "@astrojs/check": "0.9.12",
     "@axe-core/playwright": "4.14.1",
     "@pagefind/default-ui": "1.6.0",
-    "@playwright/test": "1.65.2",
+    "@playwright/test": "1.66.0",
     "@types/hast": "3.0.5",
     "@types/sanitize-html": "2.16.2",
     "@vitest/coverage-v8": "5.1.2",
@@ -47,10 +47,10 @@
     "yaml": "2.9.1"
   },
   "overrides": {
-    "playwright-core": "1.65.2",
+    "playwright-core": "1.66.0",
     "astro": "^7.1.0",
     "esbuild": "^0.28.1",
-    "h3": "2.0.8",
+    "h3": "2.1.0",
     "sharp": "^0.35.0",
     "ws": "^8.21.0",
     "yaml": "^2.8.3",
