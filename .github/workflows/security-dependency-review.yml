@@ -38,7 +38,6 @@ jobs:
       lintro-image: ghcr.io/lgtm-hq/py-lintro:0.184.2@sha256:02ca559308ac64c1c57dda9ab19e0256650440b37e208730f5175db516861e80
       upload-comment-artifact: ${{ github.event_name == 'pull_request' }}
       egress-policy: block
-      egress-preset: quality
 
   security-audit-required:
     name: "🔐 Security Audit"

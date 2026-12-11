@@ -45,21 +45,9 @@ jobs:
       job-name: "🔬 CodeQL Analysis"
       languages: actions,rust
       language-build-modes: '{"rust":"none","actions":"none"}'
+      # Egress: the reusable's default `github-tooling` preset, which already
+      # carries release-assets for the CodeQL bundle download.
       egress-policy: block
-      egress-preset: github-tooling
-      # Harden-runner pre reads workflow inputs only (not resolved presets).
-      # Full list = reusable default + release-assets (CodeQL bundle download
-      # from github/codeql-action releases redirects there).
-      allowed-endpoints-mode: replace
-      allowed-endpoints: >
-        github.com:443
-        api.github.com:443
-        codeload.github.com:443
-        objects.githubusercontent.com:443
-        raw.githubusercontent.com:443
-        uploads.github.com:443
-        pipelines.actions.githubusercontent.com:443
-        release-assets.githubusercontent.com:443
     permissions:
       contents: read
       # read: required by the lgtm-ci v0.119 reusable's jobs

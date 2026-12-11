@@ -22,7 +22,6 @@ jobs:
       job-name: "📌 Validate Action Pinning"
       tooling-ref: "3323bedd7965d9e7bf5f3867d6a5ceca45534129" # v0.120.0
       egress-policy: block
-      egress-preset: github-tooling
       fail-on-error: true
     permissions:
       contents: read

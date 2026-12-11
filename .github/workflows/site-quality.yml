@@ -84,32 +84,16 @@ jobs:
       site-artifact-name: site-dist
       site-artifact-path: apps/site/dist
       egress-policy: block
-      egress-preset: github-tooling
-      # Harden-runner pre reads workflow inputs only (not resolved presets)
-      # and requires space-separated lists (folded scalars) — newline lists
-      # are ignored by the agent. Build list = reusable default +
-      # github-pages preset extras + bun toolchain (setup downloads the bun
-      # release, which redirects to release-assets) + npm registry.
-      allowed-endpoints-mode: replace
+      # Egress: the reusable's default `github-tooling` preset plus the bun
+      # toolchain and npm registry for `bun install`, which the preset lacks
+      # (a gap for lgtm-ci to close). The test job also keeps pypi.org for
+      # `uv sync --group test` (scripts/ci/site/test-python.sh) on a cold
+      # uv cache.
+      allowed-endpoints-mode: append
       allowed-endpoints: >
-        github.com:443
-        api.github.com:443
-        codeload.github.com:443
-        objects.githubusercontent.com:443
-        raw.githubusercontent.com:443
-        uploads.github.com:443
-        pipelines.actions.githubusercontent.com:443
-        release-assets.githubusercontent.com:443
         registry.npmjs.org:443
         bun.sh:443
       test-allowed-endpoints: >
-        github.com:443
-        api.github.com:443
-        codeload.github.com:443
-        objects.githubusercontent.com:443
-        pipelines.actions.githubusercontent.com:443
-        release-assets.githubusercontent.com:443
-        raw.githubusercontent.com:443
         registry.npmjs.org:443
         bun.sh:443
         pypi.org:443

@@ -25,7 +25,6 @@ jobs:
       tooling-ref: "3323bedd7965d9e7bf5f3867d6a5ceca45534129" # v0.120.0
       workflow-file: vuln-suppression-check.yml
       egress-policy: block
-      egress-preset: osv-scanner
     secrets:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     permissions:

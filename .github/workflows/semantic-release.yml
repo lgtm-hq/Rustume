@@ -56,28 +56,10 @@ jobs:
       auto-merge: true
       max-bump: minor
       tooling-ref: "3323bedd7965d9e7bf5f3867d6a5ceca45534129" # v0.120.0
+      # Egress: the reusable's default `release-version-pr` preset, which
+      # carries the rustup (static.rust-lang.org) and crates.io hosts that
+      # the rust lockfile regeneration needs.
       egress-policy: block
-      egress-preset: release-version-pr
-      # Harden-runner pre reads workflow inputs only (not resolved presets)
-      # and requires space-separated lists (folded scalars) — newline lists
-      # are ignored by the agent. Build list = github-tooling preset +
-      # Rust toolchain hosts: rustup install (sh.rustup.rs,
-      # static.rust-lang.org) and cargo generate-lockfile via the rust
-      # ecosystem updater (crates.io index/dl hosts).
-      allowed-endpoints-mode: replace
-      allowed-endpoints: >-
-        github.com:443
-        api.github.com:443
-        codeload.github.com:443
-        objects.githubusercontent.com:443
-        raw.githubusercontent.com:443
-        uploads.github.com:443
-        pipelines.actions.githubusercontent.com:443
-        static.rust-lang.org:443
-        sh.rustup.rs:443
-        crates.io:443
-        index.crates.io:443
-        static.crates.io:443
     secrets:
       RELEASE_APP_ID: ${{ secrets.RELEASE_APP_ID }}
       RELEASE_APP_PRIVATE_KEY: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
