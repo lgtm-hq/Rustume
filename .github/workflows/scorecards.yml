@@ -20,8 +20,6 @@ jobs:
     uses: lgtm-hq/lgtm-ci/.github/workflows/reusable-scorecards.yml@3323bedd7965d9e7bf5f3867d6a5ceca45534129 # v0.120.0
     with:
       job-name: "🛡️ Scorecard Analysis"
-      # v0.54.0 hard-cut the no-op tooling-ref / egress-preset /
-      # allowed-endpoints-mode inputs on reusable-scorecards (#540).
       # publish_results:true enforces an allowlist of actions that excludes
       # lgtm-ci local composites (checkout-and-harden). That makes every run
       # fail with "job has unallowed step". Keep SARIF upload to the Security
@@ -29,26 +27,16 @@ jobs:
       # uses allowlisted actions.
       publish-results: false
       egress-policy: block
+      # Egress: the reusable's `scorecard` preset plus three hosts the
+      # scorecard checks call that the preset lacks (a gap for lgtm-ci to
+      # close): api.deps.dev, oss-fuzz-build-logs.storage.googleapis.com
+      # (Fuzzing) and www.bestpractices.dev (CII-Best-Practices). All three
+      # were called in scheduled run 47890221899. With publish-results off,
+      # no Sigstore host is reached.
+      allowed-endpoints-mode: append
       allowed-endpoints: >
-        github.com:443
-        api.github.com:443
-        codeload.github.com:443
-        objects.githubusercontent.com:443
-        raw.githubusercontent.com:443
-        pipelines.actions.githubusercontent.com:443
-        gcr.io:443
-        api.osv.dev:443
-        api.scorecard.dev:443
-        api.securityscorecards.dev:443
-        agent.api.stepsecurity.io:443
         api.deps.dev:443
-        fulcio.sigstore.dev:443
-        rekor.sigstore.dev:443
-        sigstore.dev:443
-        tuf-repo-cdn.sigstore.dev:443
-        release-assets.githubusercontent.com:443
         oss-fuzz-build-logs.storage.googleapis.com:443
-        ossf.github.io:443
         www.bestpractices.dev:443
     permissions:
       contents: read
