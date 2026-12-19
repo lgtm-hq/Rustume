@@ -108,7 +108,7 @@ FROM rust:1.100-alpine@sha256:b8769b1979dc43609b76fbdedeef1cf9eab05958d18dea18cf
 
 # Re-declare — ARGs do not cross FROM boundaries
 ARG TARGETARCH
-ARG BUN_VERSION=1.4.5
+ARG BUN_VERSION=1.5.0
 
 WORKDIR /app
 SHELL ["/bin/ash", "-eo", "pipefail", "-c"]
