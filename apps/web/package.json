@@ -19,7 +19,7 @@
     "e2e:server": "node scripts/e2e-build.js && vite preview --host 127.0.0.1 --port \"${E2E_PORT:-4173}\" --strictPort"
   },
   "dependencies": {
-    "@kobalte/core": "^2.1.1",
+    "@kobalte/core": "^2.1.2",
     "@lgtm-hq/turbo-themes": "^0.44.124",
     "@solidjs/router": "^2.0.1",
     "@solidjs/vite-plugin": "^3.0.1",
