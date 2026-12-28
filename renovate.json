@@ -48,28 +48,6 @@
       "automergeType": "branch"
     },
     {
-      "groupName": "axum ecosystem",
-      "groupSlug": "axum-ecosystem",
-      "matchManagers": ["cargo"],
-      "matchPackageNames": [
-        "axum",
-        "axum-core",
-        "axum-extra",
-        "axum-macros",
-        "tower",
-        "tower-http",
-        "utoipa",
-        "utoipa-swagger-ui",
-        "utoipa-axum"
-      ]
-    },
-    {
-      "groupName": "typst",
-      "groupSlug": "typst",
-      "matchManagers": ["cargo"],
-      "matchPackageNames": ["typst", "typst-assets", "typst-pdf", "typst-render", "/^typst-/"]
-    },
-    {
       "description": "Solid 2 moves as one: solid-js and @solidjs/web share a version, and the router, the compiler plugin (@solidjs/vite-plugin), the testing library and Kobalte peer on them, so none of them updates alone. Takes them out of the preset's all-major group, where #1146 moved the runtime without the compiler plugin.",
       "groupName": "solid",
       "groupSlug": "solid",
