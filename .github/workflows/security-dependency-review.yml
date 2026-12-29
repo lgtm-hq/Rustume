@@ -35,7 +35,7 @@ jobs:
       tooling-ref: "78ec905389d93b8f0140e724b392b1362bf1f535" # v0.131.0
       job-name: "Scan dependencies"
       # yamllint disable-line rule:line-length
-      lintro-image: ghcr.io/lgtm-hq/py-lintro:0.195.1@sha256:ba3f12983fe6cf3da890076476aad9bacb41b3840675aaab5303d84c1c3787d0
+      lintro-image: ghcr.io/lgtm-hq/py-lintro:0.195.2@sha256:013193827d5882aadaf29b4622acef26bbe70ecdaec35bb165606e0115997f18
       upload-comment-artifact: ${{ github.event_name == 'pull_request' }}
       egress-policy: block
 
