@@ -20,7 +20,7 @@
   },
   "dependencies": {
     "@kobalte/core": "^2.1.2",
-    "@lgtm-hq/turbo-themes": "^0.44.124",
+    "@lgtm-hq/turbo-themes": "^0.44.125",
     "@solidjs/router": "^2.0.1",
     "@solidjs/vite-plugin": "^3.0.1",
     "@solidjs/web": "^2.0.5",
@@ -46,7 +46,7 @@
     "@vitest/coverage-istanbul": "5.1.2",
     "axe-core": "4.14.1",
     "jsdom": "31.3.0",
-    "oxlint": "1.99.0",
+    "oxlint": "1.100.0",
     "typescript": "7.1.2",
     "vitest": "5.1.2",
     "vitest-axe": "0.1.0",

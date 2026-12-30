@@ -27,12 +27,12 @@ concurrency:
 jobs:
   security-audit:
     # yamllint disable-line rule:line-length
-    uses: lgtm-hq/lgtm-ci/.github/workflows/reusable-security-audit.yml@78ec905389d93b8f0140e724b392b1362bf1f535 # v0.131.0
+    uses: lgtm-hq/lgtm-ci/.github/workflows/reusable-security-audit.yml@cb1e72832766e57d03440b666c40aba5cb6d3111 # v0.132.0
     permissions:
       contents: read
       packages: read # pull the pinned lintro audit image from GHCR
     with:
-      tooling-ref: "78ec905389d93b8f0140e724b392b1362bf1f535" # v0.131.0
+      tooling-ref: "cb1e72832766e57d03440b666c40aba5cb6d3111" # v0.132.0
       job-name: "Scan dependencies"
       # yamllint disable-line rule:line-length
       lintro-image: ghcr.io/lgtm-hq/py-lintro:0.195.2@sha256:013193827d5882aadaf29b4622acef26bbe70ecdaec35bb165606e0115997f18
@@ -69,7 +69,7 @@ jobs:
         with:
           repository: lgtm-hq/lgtm-ci
           path: .lgtm-ci-tooling
-          ref: "78ec905389d93b8f0140e724b392b1362bf1f535" # v0.131.0
+          ref: "cb1e72832766e57d03440b666c40aba5cb6d3111" # v0.132.0
           sparse-checkout: |
             scripts/ci/
           sparse-checkout-cone-mode: true
@@ -87,11 +87,11 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository
     needs: security-audit
     # yamllint disable-line rule:line-length
-    uses: lgtm-hq/lgtm-ci/.github/workflows/reusable-publish-security-audit-comment.yml@78ec905389d93b8f0140e724b392b1362bf1f535 # v0.131.0
+    uses: lgtm-hq/lgtm-ci/.github/workflows/reusable-publish-security-audit-comment.yml@cb1e72832766e57d03440b666c40aba5cb6d3111 # v0.132.0
     permissions:
       contents: read
       pull-requests: write # publish the audit summary on this PR
     with:
-      tooling-ref: "78ec905389d93b8f0140e724b392b1362bf1f535" # v0.131.0
+      tooling-ref: "cb1e72832766e57d03440b666c40aba5cb6d3111" # v0.132.0
       job-name: "💬 Post PR Comment"
       egress-policy: block
