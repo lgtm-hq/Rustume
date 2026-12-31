@@ -22,6 +22,67 @@ and this project adheres to
 
 ### Security
 
+## [0.69.13] - 2026-12-31
+
+### Changed
+
+- **security**: record GHSA-gcqx-w48m-w2h4 removal as advisory withdrawal (#1159)
+  (645d847)
+- **deps-dev**: update rust crate wasm-bindgen-test to 0.3.82 (patch) (#1192) (065f2c9)
+- let the collecting jobs read the run's artifacts (#1194) (f7e1d6f)
+- **deps**: update lintro to 0.195.5 (patch) (#1193) (84dd001)
+- **deps**: update lintro to 0.195.4 (patch) (#1191) (5c296bb)
+- **deps**: update lintro to 0.195.3 (patch) (#1190) (0ad11cf)
+- **deps**: catch up on Renovate updates (#1189) (21dfd2e)
+- **deps**: update lintro to 0.195.2 (patch) (#1188) (ecd7a7f)
+- **deps**: update rust docker tag to 1.101 (minor) (#1187) (b0780a2)
+- **deps**: update lintro to 0.195.1 (patch) (#1183) (8186214)
+- **renovate**: use the shared dependency groups (#1186) (afc7311)
+- **deps**: catch up on all Renovate updates (#1185) (24c0f16)
+- **deps**: update lintro to 0.194.0 (minor) (#1180) (8c558b6)
+- **deps**: update dependency oxlint to 1.99.0 (minor) (#1178) (73af339)
+- **deps**: update lintro to 0.193.0 (minor) (#1179) (372feea)
+- **deps**: update rust:1.100-alpine docker digest to 1906bb6 (#1174) (726af5e)
+- **deps-dev**: update rust crate wasm-bindgen-test to 0.3.81 (patch) (#1175) (5978918)
+- **deps**: clear the domutils and ammonia advisories (#1177) (f0a4eb3)
+- **deps**: update dependency typescript to 7.1.2 (minor) (#1168) (5724299)
+- **deps**: update bun to 1.5.0 (minor) (#1164) (d233507)
+- **deps**: update github-actions (#1165) (81f5acc)
+- **deps**: update dependency h3 to 2.1.2 (patch) (#1172) (a883418)
+- **deps**: update lintro to 0.192.0 (minor) (#1171) (2047363)
+- **deps**: update lintro to 0.191.0 (minor) (#1170) (0484837)
+- **deps**: update test-tools to 1.66.1 (patch) (#1167) (7931fdb)
+- **deps**: update rust:1.100-alpine docker digest to 68c96a4 (#1166) (7f95f90)
+- **deps**: catch up on all Renovate updates (#1162) (47bb690)
+- **deps**: migrate apps/web to Solid 2, router 2 and Kobalte 2 (#1161) (a107ce1)
+- use the shared TypeScript hold and run site jobs on Node 26 (#1160) (6ff2759)
+- **deps**: catch up on all Renovate updates (#1158) (51a8018)
+- **deps**: lock file maintenance (#1157) (cf31c85)
+- **deps**: update postgres:19-alpine docker digest to c11abae (#1156) (f233623)
+- **deps**: update rust:1.100-alpine docker digest to b8769b1 (#1152) (4a129d8)
+- **deps**: update lintro to 0.190.0 (minor) (#1137) (10fbcc7)
+- **deps**: catch up on all Renovate updates (#1155) (41fcd04)
+- **deps**: update dependency h3 to 2.1.1 (patch) (#1153) (219ca20)
+- **deps**: update github/codeql-action action to v4.39.7 (patch) (#1154) (c5842b7)
+- move egress allowlists onto lgtm-ci presets (#1151) (57b2d6c)
+- **deps**: catch up on all Renovate updates (#1150) (b0894ba)
+- **deps**: catch up on all Renovate updates (#1149) (88028e2)
+- **deps**: catch up on all Renovate updates (#1147) (f8252b3)
+- **deps**: update github/codeql-action action to v4.39.6 (patch) (#1148) (9bccaff)
+- **deps**: catch up on all Renovate updates (#1145) (6a51f1a)
+- **deps**: update lintro to 0.180.18 (patch) (#1135) (eb4dab9)
+- **deps**: update lintro to 0.180.14 (patch) (#1133) (2bf0f3b)
+- **deps**: update lintro to 0.180.9 (patch) (#1132) (b3665e7)
+- **deps**: update lintro to 0.180.5 (patch) (#1131) (795d79e)
+- **deps**: update lintro to 0.180.1 (minor) (#1130) (d282a77)
+- **deps**: update dependency fake-indexeddb to 6.2.8 (patch) (#1129) (b41b1fd)
+- **deps**: update lintro to 0.179.1 (patch) (#1128) (bd980a1)
+- **deps**: update lintro to 0.179.0 (minor) (#1127) (9c91923)
+
+### Fixed
+
+- **deps**: update glob to 15.0.16 (#1195) (0b607be)
+
 ## [0.69.12] - 2026-11-09
 
 ### Changed
@@ -1430,7 +1491,8 @@ and this project adheres to
 
 - Update repository references for org migration (#25)
 
-[Unreleased]: https://github.com/lgtm-hq/Rustume/compare/v0.69.12...HEAD
+[Unreleased]: https://github.com/lgtm-hq/Rustume/compare/v0.69.13...HEAD
+[0.69.13]: https://github.com/lgtm-hq/Rustume/compare/v0.69.12...v0.69.13
 [0.69.12]: https://github.com/lgtm-hq/Rustume/compare/v0.69.11...v0.69.12
 [0.69.11]: https://github.com/lgtm-hq/Rustume/compare/v0.69.10...v0.69.11
 [0.69.10]: https://github.com/lgtm-hq/Rustume/compare/v0.69.9...v0.69.10
