@@ -45,6 +45,7 @@ report.xml
 test-results/
 playwright-report/
 playwright-results.json
+vitest-results.json
 blob-report/
 playwright/.cache/
 

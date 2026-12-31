@@ -50,12 +50,11 @@ jobs:
       (github.event_name == 'workflow_run' &&
        github.event.workflow_run.conclusion == 'success')
     # yamllint disable-line rule:line-length
-    uses: lgtm-hq/lgtm-ci/.github/workflows/reusable-release-version-pr.yml@cb1e72832766e57d03440b666c40aba5cb6d3111 # v0.132.0
+    uses: lgtm-hq/lgtm-ci/.github/workflows/reusable-release-version-pr.yml@c57d2b3e89483b3ea617036ee715c4c7e7a874af # v0.135.1
     with:
       ecosystems: rust
       auto-merge: true
       max-bump: minor
-      tooling-ref: "cb1e72832766e57d03440b666c40aba5cb6d3111" # v0.132.0
       # Egress: the reusable's default `release-version-pr` preset, which
       # carries the rustup (static.rust-lang.org) and crates.io hosts that
       # the rust lockfile regeneration needs.
