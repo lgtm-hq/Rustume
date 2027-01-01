@@ -47,14 +47,13 @@ jobs:
   # instrumented, as a superset of the old dedicated job's filter.
   rust-coverage:
     # yamllint disable-line rule:line-length
-    uses: lgtm-hq/lgtm-ci/.github/workflows/reusable-rust-test.yml@cb1e72832766e57d03440b666c40aba5cb6d3111 # v0.132.0
+    uses: lgtm-hq/lgtm-ci/.github/workflows/reusable-rust-test.yml@ee63f24034ce7aa3abec732b37b8ccefa6e0de0d # v0.135.2
     permissions:
       actions: read # lgtm-ci v0.76+: aggregate job reads the run's artifact listing
       contents: read
       pull-requests: write # publish-test-summary on PRs
     with:
       egress-policy: block
-      tooling-ref: "cb1e72832766e57d03440b666c40aba5cb6d3111" # v0.132.0
       job-name: "🦀 Rust Coverage"
       coverage: true
       setup-script: scripts/ci/testing/rust/setup-postgres-test-db.sh
@@ -66,14 +65,13 @@ jobs:
 
   web-coverage:
     # yamllint disable-line rule:line-length
-    uses: lgtm-hq/lgtm-ci/.github/workflows/reusable-test-node.yml@cb1e72832766e57d03440b666c40aba5cb6d3111 # v0.132.0
+    uses: lgtm-hq/lgtm-ci/.github/workflows/reusable-test-node.yml@ee63f24034ce7aa3abec732b37b8ccefa6e0de0d # v0.135.2
     permissions:
       actions: read # lgtm-ci v0.76+: aggregate job reads the run's artifact listing
       contents: read
       pull-requests: write # publish-test-summary on PRs
     with:
       egress-policy: block
-      tooling-ref: "cb1e72832766e57d03440b666c40aba5cb6d3111" # v0.132.0
       job-name: "🌐 Web Coverage"
       node-version: "26"
       working-directory: apps/web
@@ -87,9 +85,5 @@ jobs:
       upload-pages-coverage-html: true
       pages-coverage-artifact-name: web-coverage-html
       pages-coverage-source-subpath: coverage
-      # TODO(lgtm-hq/lgtm-ci#511): revert to true once reusable-test-node's
-      # "Stage coverage for test summary" step sets the COVERAGE env var. At
-      # v0.52.3 the step hard-fails for single-version coverage callers on
-      # PRs, taking the required 🌐 Web Coverage check down with it.
-      publish-test-summary: false
+      publish-test-summary: true
       timeout-minutes: 30

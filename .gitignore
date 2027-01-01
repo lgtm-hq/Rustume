@@ -25,6 +25,7 @@ node_modules/
 
 # -------------------- Linting & Coverage --------------------
 .lintro/
+.lintro-cache/
 htmlcov/
 coverage/
 coverage.xml
@@ -45,6 +46,7 @@ report.xml
 test-results/
 playwright-report/
 playwright-results.json
+vitest-results.json
 blob-report/
 playwright/.cache/
 

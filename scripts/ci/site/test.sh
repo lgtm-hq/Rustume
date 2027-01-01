@@ -14,4 +14,4 @@ if ! command -v bun >/dev/null 2>&1; then
 fi
 
 bun install --frozen-lockfile
-bun run test
+bun run test "$@"
