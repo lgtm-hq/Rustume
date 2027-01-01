@@ -25,6 +25,7 @@ node_modules/
 
 # -------------------- Linting & Coverage --------------------
 .lintro/
+.lintro-cache/
 htmlcov/
 coverage/
 coverage.xml
